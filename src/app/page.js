@@ -23,9 +23,14 @@ import ImgFiestaXV from "../assets/img/background4.jpg";
 import ImgEvCorp from "../assets/img/background5.jpg";
 import ImgCumple from "../assets/img/background.jpg";
 import ImgInfantiles from "../assets/img/background2.jpg";
+import InstagramFeed from "../assets/img/instagram-feed.jpg";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect, useState } from "react";
+
+function assetSrc(asset) {
+  return typeof asset === "string" ? asset : asset.src;
+}
 
 export default function HomePage() {
   const [bodasDestinoToggle, setBodasDestinoToggle] = useState(false);
@@ -600,7 +605,8 @@ export default function HomePage() {
           <a
             href="https://www.instagram.com/marianaeventplanner"
             target="_blank"
-            className="bg-white group  cursor-pointer overflow-hidden border border-champagne-200 rounded-xl bg-[url('../assets/img/instagram-feed.jpg')]  bg-center bg-contain bg-no-repeat   xs:w-3/4 xs:h-96  lg:w-3/4 lg:h-3/4"
+            className="bg-white group  cursor-pointer overflow-hidden border border-champagne-200 rounded-xl bg-center bg-contain bg-no-repeat   xs:w-3/4 xs:h-96  lg:w-3/4 lg:h-3/4"
+            style={{ backgroundImage: `url(${assetSrc(InstagramFeed)})` }}
           >
             <div className="w-full h-full xs:py-10 md:py-0 flex group hover:backdrop-brightness-100 transition-all duration-100 backdrop-brightness-50 items-center justify-center">
               <BsInstagram className="md:text-9xl xs:text-5xl group-hover:hidden transition-all duration-100 text-champagne-200" />

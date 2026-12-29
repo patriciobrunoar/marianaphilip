@@ -1,21 +1,57 @@
 import "./globals.css";
-import { Inter, Cinzel, Poppins, Tangerine } from "next/font/google";
+import localFont from "next/font/local";
 
-const inter = Inter({ subsets: ["latin"] });
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const inter = localFont({
+  src: "../assets/fonts/inter-latin.woff2",
+  display: "swap",
+});
+const cinzel = localFont({
+  src: "../assets/fonts/cinzel-latin.woff2",
+  weight: "400 700",
   variable: "--font-cinzel",
+  display: "swap",
 });
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["200", "400", "500", "700"],
+const poppins = localFont({
+  src: [
+    {
+      path: "../assets/fonts/poppins-latin-200.woff2",
+      weight: "200",
+      style: "normal",
+    },
+    {
+      path: "../assets/fonts/poppins-latin-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../assets/fonts/poppins-latin-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../assets/fonts/poppins-latin-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-poppins",
+  display: "swap",
 });
-const tangerine = Tangerine({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const tangerine = localFont({
+  src: [
+    {
+      path: "../assets/fonts/tangerine-latin-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../assets/fonts/tangerine-latin-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-tangerine",
+  display: "swap",
 });
 
 export const metadata = {
@@ -23,7 +59,6 @@ export const metadata = {
   description:
     "Marian Philip es tu event planner por excelencia. Casamientos, bodas de destino, eventos corporativos, eventos para niños, cumpleaños y más.",
 };
-
 
 export default function RootLayout({ children }) {
   return (
